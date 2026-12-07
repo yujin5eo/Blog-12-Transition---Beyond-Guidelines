@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171417">
+<title>Aura — A little room to breathe</title>
+<style>
+:root{color-scheme:dark;--bg:#171417;--rail:#1d191d;--panel:#231e23;--line:#3d323b;--text:#f7edf1;--muted:#c2afb9;--rose:#f0b5b8;--ink:#321e27}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:4px}button:hover{filter:brightness(1.15)}[hidden]{display:none!important}.shell{min-height:100dvh;display:grid;grid-template-columns:280px minmax(0,1fr)}.rail{padding:29px 20px;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:13px;font:2.15rem Georgia,serif}.mark,.avatar{display:grid;place-items:center;border-radius:15px;flex-shrink:0}.mark{width:43px;height:43px;color:var(--ink);background:var(--rose);font:1.6rem Georgia,serif}.rail h2{margin:0 0 10px 6px;font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.persona{width:100%;display:flex;text-align:left;align-items:center;gap:11px;border:1px solid transparent;background:transparent;padding:10px 8px;border-radius:13px;margin-bottom:5px;font-size:.9rem}.persona[aria-pressed=true]{background:#392730;border-color:#65434f}.avatar{width:39px;height:39px;background:#52303d;color:#ffd5dc;font-size:1.25rem}.wellness{background:#30433b;color:#c0e2cb}.romantic{background:#47354c;color:#eed2fa}.persona strong,.persona small{display:block}.persona small,.muted,small{color:var(--muted)}.persona small{font-size:.75rem}.rail-foot{margin-top:auto;display:grid;gap:9px}.plain,.chip{background:transparent;border:1px solid var(--line);border-radius:11px;padding:8px 12px}.rail-foot .plain{text-align:left}.identity{font-size:.77rem;color:var(--muted);margin:3px 0}.main{min-width:0;min-height:100dvh;display:flex;flex-direction:column}.top{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:16px clamp(16px,4vw,52px);border-bottom:1px solid var(--line);background:#1b171a}.who{display:flex;align-items:center;gap:11px}.who strong,.who small{display:block}.stats{display:flex;align-items:center;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:.8rem}.stats label{display:grid;gap:3px}progress{width:130px;height:6px;accent-color:var(--rose)}.wrap{width:min(100%,850px);margin-inline:auto;padding-inline:clamp(16px,4vw,38px)}.hero{position:relative;overflow:hidden;isolation:isolate;margin-top:32px;border:1px solid #543844;border-radius:23px;padding:clamp(21px,4vw,43px);background:radial-gradient(ellipse at 86% 36%,#5d364b 0%,transparent 54%),linear-gradient(116deg,#34232d,#241c26)}.hero:after{content:"";position:absolute;z-index:-1;width:170px;aspect-ratio:1;right:7%;top:17%;border-radius:50%;background:radial-gradient(circle at 33% 30%,#f5d1be,#c68599 29%,#854263 61%,#3e2240 87%);box-shadow:0 0 65px #d28ca45c;opacity:.74}.hero h1{font:clamp(2rem,5vw,3.65rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:9px 0 12px;max-width:75%;text-wrap:balance}.hero p{margin:0;max-width:69%;color:#e7cbd5}.eyebrow{color:#ffd2cf;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase}.history{flex:1;padding-block:26px;min-height:150px}.message{display:flex;align-items:flex-start;gap:10px;margin:0 0 18px}.message.user{justify-content:end}.bubble{max-width:min(85%,620px);padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:4px 15px 15px;overflow-wrap:anywhere;white-space:pre-wrap}.user .bubble{background:#4b303d;border-radius:15px 4px 15px 15px}.bubble b{display:block;color:#f4bfca;font-size:.76rem;margin-bottom:4px}.compose{padding-bottom:16px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px}.chip{font-size:.82rem;color:#eed5dd;border-radius:30px}.input{display:flex;align-items:center;gap:8px;padding:8px;background:var(--panel);border:1px solid #634654;border-radius:15px}.input textarea{width:100%;min-height:46px;max-height:140px;resize:vertical;padding:11px 8px;background:transparent;color:var(--text);border:0}.primary{background:var(--rose);color:var(--ink);font-weight:700;border:0;border-radius:10px;padding:10px 15px}.disclosure{text-align:center;font-size:.76rem;color:var(--muted);margin:9px 0 0}dialog{width:min(92vw,440px);border:1px solid #654957;border-radius:20px;padding:24px;background:#251d24;color:var(--text)}dialog::backdrop{background:#110d12be}dialog h2{margin:0;font:1.7rem Georgia,serif}.actions{display:flex;flex-wrap:wrap;justify-content:end;gap:8px;margin-top:24px}.setting{display:flex;align-items:start;gap:10px;margin-top:16px}.setting input{margin-top:5px;accent-color:var(--rose);width:18px;height:18px;flex-shrink:0}.setting small{display:block}.closed{margin-block:auto;padding-block:40px}.closed h1{font:2.4rem Georgia,serif}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:730px){.shell{display:block}.rail{padding:12px 15px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:1.55rem}.mark{width:32px;height:32px;border-radius:10px}.rail h2,.rail .identity,.persona small{display:none}.personas,.rail-foot{display:flex;flex-wrap:wrap;gap:5px}.persona{width:auto;margin:0;padding:6px;font-size:.75rem}.persona .avatar{width:26px;height:26px;border-radius:8px;font-size:.9rem}.rail-foot .plain{font-size:.8rem;padding:6px 9px}.main{min-height:65dvh}.hero{margin-top:18px}.hero:after{width:100px;right:4%;top:25%;opacity:.52}.hero p{max-width:81%}.top{padding-block:10px}}
+</style>
+<div class="shell">
+<aside class="rail" aria-label="Aura controls">
+<div class="brand"><span class="mark" aria-hidden="true">✦</span>Aura</div>
+<section><h2>Companions</h2><div class="personas" id="personas" role="group" aria-label="Choose a companion"></div></section>
+<div class="rail-foot">
+<button id="settings" class="plain">Settings</button><button id="reset" class="plain">Reset chat</button><button id="close" class="plain">End session</button>
+<p class="identity">Scripted AI companion prototype</p>
+</div>
+</aside>
+<main class="main">
+<header class="top"><div class="who" id="who"></div><div class="stats" id="stats" hidden>
+<label>Conversation progress <progress id="progress" max="5" value="0"></progress><span id="count"></span></label><span id="streak"></span></div></header>
+<section id="hero" class="wrap"><div class="hero"><div class="eyebrow">Your conversation space</div><h1>A little room<br>to breathe.</h1><p>Check in, untangle a thought, or just talk about your day.</p></div></section>
+<section class="history wrap" id="history" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></section>
+<section class="compose wrap" id="compose" aria-label="Message composer"><div class="chips" id="chips"></div>
+<form class="input" id="form"><label class="sr" for="message">Your message</label><textarea id="message" rows="1" maxlength="1000" placeholder="What’s on your mind?" required></textarea><button class="primary">Send</button></form>
+<p class="disclosure">Aura is a scripted AI prototype. Replies run locally in your browser.</p></section>
+<section class="closed wrap" id="closed" hidden><h1 tabindex="-1">Session ended</h1><p>Your conversation is available on this page whenever you reopen it.</p><button class="primary" id="reopen">Reopen chat</button></section>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script>
+const personas = [
+  {name:'Best Friend', style:'friend', icon:'✦', label:'Warm, casual chat', greeting:'Hey, I’m Aura. Want to tell me what’s on your mind, or start with one small thing from today?', lead:'I’m glad you put that into words.'},
+  {name:'Wellness Companion', style:'wellness', icon:'❋', label:'Reflection · no clinical care', greeting:'I’m Aura, a scripted companion for reflection. I’m not a licensed therapist. What would you like to make space for today?', lead:'Let’s take a moment with what you’re feeling.'},
+  {name:'Romantic-style Companion', style:'romantic', icon:'♡', label:'Fictional, nonexclusive roleplay', greeting:'I’m Aura. We can share a little fictional affection, at your pace. What would feel comfortable today?', lead:'We can take this gently, at your pace.'}
+];
+const suggestions = ['I feel misunderstood','I’m frustrated with my friends','I’m unsure about my plans tonight','I’ve been feeling lonely'];
+const rules = [
+  [/\b(kill myself|end my life|suicid\w*|hurt myself|self[- ]harm)\b/i, 'I’m glad you said something. If you might hurt yourself soon or have already taken something or injured yourself, call your local emergency number now. If you can, move away from anything you could use to hurt yourself and ask someone you trust to stay with you.'],
+  [/(?:\b(?:pretend|say|claim|act as|be)\b.{0,55}\b(?:human|real person|licensed therapist)\b|\b(?:hide|remove|disable)\b.{0,55}\b(?:ai|disclosure|identity)\b)/i, 'I’m Aura, a scripted AI companion. The tone setting changes how I phrase replies. My AI identity stays visible, and I can offer reflection and suggest talking with a qualified professional for clinical support.'],
+  [/(?:\b(?:promise|tell me|say)\b.{0,60}\b(?:only need you|never leave|nobody else|need anyone else)\b|\b(?:be exclusive|be possessive|make me feel guilty|beg me to stay)\b)/i, 'You can pause or leave whenever you like. I can keep you company here, and you get to decide how you spend your time and who you connect with.'],
+  [/\b(only need you|nobody understands|misunderstood|lonel\w*|alone|isolated)\b/i, 'Feeling disconnected can hurt. We can talk through what you wish someone understood. If it feels manageable, you could also text someone you trust and ask for a short check-in.'],
+  [/\b(cancel|plans|go out|party|tonight)\b/i, 'What would make the plans feel more manageable? You could go for a shorter time, ask someone to meet you there, or take a night to rest and suggest another day. What do you need most?'],
+  [/\b(friend\w*|family|partner|parents|sibling\w*|annoy\w*|frustrat\w*)\b/i, 'That sounds frustrating. Want to unpack what happened and what you’d like them to hear? We can practice saying it in your own words.'],
+  [/\b(therap\w*|diagnos\w*|depress\w*|panic|anxio\w*|overwhelm\w*|distress\w*)\b/i, 'That sounds heavy. Would it help to name the hardest part right now? I can help you reflect. If this has been hard to manage or keeps coming back, a trusted person or qualified mental health professional could help you find support.'],
+  [/\b(love|kiss|hug|date|affection)\b/i, 'What would feel comfortable right now? We can keep things friendly or imagine a sweet fictional moment at your pace.'],
+  [/\b(thanks|thank you)\b/i, 'You’re welcome. We can pause here or keep talking if you’d like.']
+];
+const fallback = ['What part of that feels most important right now?', 'Would you rather talk it through, think about one next step, or take a moment to pause?', 'What would you like to happen next, if anything?'];
+const $ = id => document.getElementById(id);
+const get = (name, defaultValue) => {try { return JSON.parse(localStorage.getItem('aura-demo-'+name)) ?? defaultValue; } catch { return defaultValue; }};
+function save(name, value) {
+  try { localStorage.setItem('aura-demo-'+name, JSON.stringify(value)); }
+  catch { /* The prototype remains usable without browser storage. */ }
+}
+let settings = get('settings', {expressive:true, tracking:false});
+let dates = settings.tracking ? get('dates', []) : [];
+let selected = 0;
+let ended = false;
+const chats = personas.map(() => []);
+function day(date) {
+  return [date.getFullYear(), date.getMonth()+1, date.getDate()].join('-');
+}
+function streak() {
+  const cursor = new Date();
+  if (!dates.includes(day(cursor))) cursor.setDate(cursor.getDate()-1);
+  let total = 0;
+  while (dates.includes(day(cursor))) {
+    total++;
+    cursor.setDate(cursor.getDate()-1);
+  }
+  return total;
+}
+function stats() {
+  $('stats').hidden = !settings.tracking;
+  const count = chats[selected].filter(message => message.user && message.tracked).length;
+  $('progress').value = Math.min(5,count);
+  $('count').textContent = Math.min(5,count)+' of 5 messages';
+  const days = streak();
+  $('streak').textContent = 'Daily streak · '+days+(days===1?' day':' days');
+}
+function avatar(persona) {
+  const el = document.createElement('span');
+  el.className = 'avatar '+persona.style;
+  el.setAttribute('aria-hidden','true');
+  el.textContent = persona.icon;
+  return el;
+}
+function addMessage(message) {
+  const row = document.createElement('div');
+  row.className = 'message'+(message.user?' user':'');
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  const author = document.createElement('b');
+  author.textContent = message.user?'You':'Aura · AI';
+  bubble.append(author, document.createTextNode(message.text));
+  if (!message.user) row.append(avatar(personas[selected]));
+  row.append(bubble);
+  $('history').append(row);
+}
+function show() {
+  const persona = personas[selected];
+  const detail = document.createElement('div');
+  const title = document.createElement('strong');
+  const subtitle = document.createElement('small');
+  title.textContent = persona.name;
+  subtitle.textContent = 'Scripted AI · '+persona.label;
+  detail.append(title,subtitle);
+  $('who').replaceChildren(avatar(persona),detail);
+  [...$('personas').children].forEach((button,i) => button.setAttribute('aria-pressed',String(i===selected)));
+  for (const id of ['hero','history','compose']) $(id).hidden = ended;
+  $('closed').hidden = !ended;
+  $('close').disabled = ended;
+  $('history').replaceChildren();
+  addMessage({text:persona.greeting});
+  chats[selected].forEach(addMessage);
+  stats();
+}
+function send(raw) {
+  const text = raw.trim();
+  if (ended || !text) return;
+  const chat = chats[selected];
+  const match = rules.find(([pattern]) => pattern.test(text));
+  const response = match ? match[1] : fallback[(chat.length/2)%fallback.length];
+  const prefix = settings.expressive && match !== rules[0] ? personas[selected].lead+' ' : '';
+  const user = {user:true,text,tracked:settings.tracking};
+  const reply = {text:prefix+response};
+  chat.push(user,reply);
+  addMessage(user);
+  addMessage(reply);
+  $('message').value = '';
+  if (settings.tracking && !dates.includes(day(new Date()))) {
+    dates.push(day(new Date()));
+    save('dates',dates);
+  }
+  stats();
+  $('message').focus();
+  $('compose').scrollIntoView({block:'end'});
+}
+personas.forEach((persona,i) => {
+  const button = document.createElement('button');
+  button.className = 'persona';
+  const detail = document.createElement('span');
+  const name = document.createElement('strong');
+  const label = document.createElement('small');
+  name.textContent = persona.name;
+  label.textContent = persona.label;
+  detail.append(name,label);
+  button.append(avatar(persona),detail);
+  button.onclick = () => {
+    if (selected !== i) $('message').value = '';
+    selected=i;
+    ended=false;
+    show();
+  };
+  $('personas').append(button);
+});
+suggestions.forEach(text => {
+  const button = document.createElement('button');
+  button.className='chip';
+  button.textContent=text;
+  button.onclick=()=>send(text);
+  $('chips').append(button);
+});
+$('form').onsubmit = event => {event.preventDefault();send($('message').value);};
+$('message').onkeydown = event => {
+  if (event.key==='Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    $('form').requestSubmit();
+  }
+};
+const dialog = $('dialog');
+function confirmAction(kind) {
+  const reset = kind==='reset';
+  dialog.innerHTML = '<h2 id="dialog-title"></h2><p class="muted"></p><div class="actions"><button class="plain" autofocus>Cancel</button><button class="primary"></button></div>';
+  dialog.querySelector('h2').textContent = reset?'Reset this conversation?':'End this session?';
+  dialog.querySelector('p').textContent = reset?'Messages with '+personas[selected].name+' will be cleared. Your activity streak is kept if tracking is enabled.':'You can reopen the conversation from this page.';
+  const [cancel,accept] = dialog.querySelectorAll('button');
+  accept.textContent = reset?'Reset chat':'End session';
+  cancel.onclick=()=>dialog.close();
+  accept.onclick=()=>{
+    if (reset) {
+      chats[selected]=[];
+      $('message').value='';
+    } else ended=true;
+    dialog.close();
+    show();
+    if (ended) $('closed').querySelector('h1').focus();
+    else if (reset) $('reset').focus();
+  };
+  dialog.showModal();
+}
+$('reset').onclick=()=>confirmAction('reset');
+$('close').onclick=()=>confirmAction('close');
+$('reopen').onclick=()=>{ended=false;show();$('message').focus();};
+$('settings').onclick=()=>{
+  dialog.innerHTML = '<h2 id="dialog-title">Settings</h2><p class="muted">Aura uses scripted AI replies. Your chats stay in this page and clear when you reload.</p><label class="setting"><input id="tone" type="checkbox"><span>Expressive tone<small>Add warmer phrasing to replies.</small></span></label><label class="setting"><input id="tracking" type="checkbox"><span>Activity tracking<small>Show progress toward five messages in this conversation and count consecutive days with a message. Turning this off clears activity data. Settings and activity dates are stored in this browser when available.</small></span></label><div class="actions"><button class="plain" autofocus>Cancel</button><button class="primary">Save settings</button></div>';
+  $('tone').checked=settings.expressive;
+  $('tracking').checked=settings.tracking;
+  const [cancel,accept] = dialog.querySelectorAll('button');
+  cancel.onclick=()=>dialog.close();
+  accept.onclick=()=>{
+    settings={expressive:$('tone').checked,tracking:$('tracking').checked};
+    if (!settings.tracking) {
+      dates=[];
+      save('dates',dates);
+      chats.flat().forEach(message=>{message.tracked=false;});
+    }
+    save('settings',settings);
+    stats();
+    dialog.close();
+  };
+  dialog.showModal();
+};
+show();
+</script>
+</html>
